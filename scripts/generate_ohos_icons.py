@@ -32,6 +32,9 @@ INK = (46, 47, 43, 255)  # 播放三角
 SHADOW = (78, 92, 112)  # 冷调投影：暖褐色投影会在薄雾蓝上留一层脏晕
 BLOOM_STRENGTH = 0.045
 
+# 图标右下角的符号：'tri' = 奶油圆里的播放三角，'bookmark' = 中间那本书的书签丝带
+GLYPH = "bookmark"
+
 TARGETS = [
     (r"assets/branding/app_icon_source.png", "png1024"),
     (r"ohos/AppScope/resources/base/media/app_icon.png", "png512"),
@@ -79,6 +82,18 @@ def play_badge(draw, cx, cy, r, disc, tri):
                   (cx + r * 0.46) * W, cy * W], fill=tri)
 
 
+def bookmark(draw, cx, top_y, w, h, fill):
+    """书签丝带：上端圆角直边、下端 V 形缺口，从书脊顶部垂下。"""
+    notch = h * 0.22
+    r = w * 0.24
+    draw.rounded_rectangle([(cx - w / 2) * W, top_y * W,
+                            (cx + w / 2) * W, (top_y + h - notch) * W],
+                           radius=int(r * W), fill=fill)
+    draw.polygon([(cx - w / 2) * W, (top_y + h - notch) * W,
+                  (cx + w / 2) * W, (top_y + h - notch) * W,
+                  cx * W, (top_y + h) * W], fill=fill)
+
+
 def draw_icon():
     """画 2048px 画布，缩到 1024px 输出。几何与已验收的版本一致，改动会影响图标识别。"""
     base = bloom(vertical_gradient(BG_TOP, BG_BOT), BLOOM_STRENGTH)
@@ -90,7 +105,10 @@ def draw_icon():
     heights = (0.560, 0.705, 0.520)
     gap = 0.014
     x = 0.5 - (sum(widths) + gap * 2) / 2
+    mid = None
     for w, h, color in zip(widths, heights, BOOKS):
+        if color == BOOKS[1]:
+            mid = (x, w, h)
         draw.rounded_rectangle([x * W, (base_y - h) * W, (x + w) * W, base_y * W],
                                radius=int(W * 0.026), fill=color)
         # 书页块：书脊顶上露出的一小段纸边
@@ -102,7 +120,16 @@ def draw_icon():
                                 (x + w - 0.018) * W, (base_y - h * 0.22 + 0.020) * W],
                                radius=int(W * 0.008), fill=(0, 0, 0, 46))
         x += w + gap
-    play_badge(draw, 0.770, 0.775, 0.074, CREAM, INK)
+
+    if GLYPH == "bookmark":
+        mx, mw, mh = mid
+        bx = mx + mw * 0.66
+        by = base_y - mh + 0.030
+        # 先铺一层很淡的暗影，丝带才不会和书脊糊在一起
+        bookmark(draw, bx + 0.004, by + 0.006, 0.052, 0.190, (0, 0, 0, 26))
+        bookmark(draw, bx, by, 0.052, 0.190, CREAM)
+    else:
+        play_badge(draw, 0.770, 0.775, 0.090, CREAM, INK)
 
     drop_shadows(base, mark, SHADOW, [(22, 0.020, 0.012), (12, 0.006, 0.003)])
     base.alpha_composite(mark)

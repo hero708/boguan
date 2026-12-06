@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:window_manager/window_manager.dart';
 
 import 'app_log.dart';
 import 'boss_key_preferences.dart';
@@ -115,25 +114,18 @@ class _MethodChannelBossKeyBridge implements BossKeyNativeBridge {
   }
 }
 
+/// 鸿蒙专属构建：桌面窗口隐藏/恢复（window_manager）已剥离，此处为 no-op 桩。
+/// BossKeyService 在鸿蒙上 _platformSupported()=isMediaDesktop=false，initialize()
+/// 早退，本控制类实际不会被调用；保留以满足 _windowControl 字段类型与测试注入。
 class _WindowManagerBossKeyControl implements BossKeyWindowControl {
   @override
-  Future<bool> isVisible() => windowManager.isVisible();
+  Future<bool> isVisible() => Future<bool>.value(false);
 
   @override
-  Future<void> hide() async {
-    await windowManager.hide();
-    await windowManager.setSkipTaskbar(true);
-  }
+  Future<void> hide() async {}
 
   @override
-  Future<void> restore() async {
-    await windowManager.setSkipTaskbar(false);
-    if (await windowManager.isMinimized()) {
-      await windowManager.restore();
-    }
-    await windowManager.show();
-    await windowManager.focus();
-  }
+  Future<void> restore() async {}
 }
 
 /// Coordinates desktop global hotkey registration, window hiding/restoration,

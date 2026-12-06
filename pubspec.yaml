@@ -57,19 +57,9 @@ dependencies:
   connectivity_plus: ^7.3.1
   image: ^4.12.0
   flutter_svg: ^2.3.0
-  media_kit: 1.2.6
-  media_kit_video: 2.0.1
-  # Windows 专用 libmpv；不要把 umbrella 的 media_kit_libs_video 加回来，否则
-  # Android/iOS/macOS/Linux 的播放库会一起进包（APK 多出 ~11 MB）。
-  media_kit_libs_windows_video: 1.0.11
-  media_kit_libs_linux: 1.2.1
-  file_selector: ^1.1.0
-  flutter_tts: ^4.2.5
-  webview_windows:
-    path: third_party/webview_windows
-  window_manager: ^0.5.1
-  screen_retriever: 0.2.2
-  smtc_windows: ^1.1.0
+  # 桌面专属依赖（media_kit / media_kit_video / media_kit_libs_* / window_manager /
+  # smtc_windows / flutter_tts / webview_windows / screen_retriever / file_selector）
+  # 已移除：本工程仅面向鸿蒙（HarmonyOS），桌面实现见 lib/services 的 no-op 桩。
   ffi: ^2.1.4
   material_ui: ^1.11.0
   cupertino_ui: ^1.1.6
@@ -80,7 +70,6 @@ dependencies:
   path_provider_ohos: ^2.2.1
   shared_preferences_ohos: ^2.2.0
   url_launcher_ohos: ^6.3.0
-  file_selector_ohos: ^0.5.0+2
   # connectivity_plus_ohos (0.0.3) is pinned to the v1 platform interface and
   # cannot coexist with connectivity_plus 7.x; ohos connectivity is instead
   # handled in Dart (see lib/services/connectivity_status.dart).

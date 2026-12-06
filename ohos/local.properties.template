@@ -1,0 +1,8 @@
+# 博观 · 鸿蒙本机 SDK 路径模板
+# 复制为 ohos/local.properties（已被 .gitignore 排除），按本机实际路径填写：
+#   Copy-Item ohos/local.properties.template ohos/local.properties
+# SDK 路径不能含空格（ring/cc-rs 按空格切 CFLAGS，会报 clang: no such file or directory）。
+hwsdk.dir=D:\ohsdk
+flutter.sdk=D:\flutter-ohos
+flutter.versionName=1.0.205
+flutter.versionCode=210

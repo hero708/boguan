@@ -1,0 +1,33 @@
+// 博观 · 鸿蒙工程构建配置模板
+// 用法：复制本文件为 ohos/build-profile.json5（该文件含本机签名材料，已被 .gitignore 排除）：
+//   Copy-Item ohos/build-profile.json5.template ohos/build-profile.json5
+// 首次用 DevEco Studio 打开 ohos/ 工程会走 Auto-signing（浏览器登录华为账号）并回写 signingConfigs；
+// 或手动在 app.signingConfigs 填入本机 .p12/.p7b/.cer 路径与口令，并把 products[0].signingConfig 指向该配置名。
+// 注意：换签名证书后须先 hdc shell bm uninstall -n com.shijinpu.fqapp 再装，否则旧密钥无法解密。
+{
+  "app": {
+    "signingConfigs": [],
+    "products": [
+      {
+        "name": "default",
+        "compatibleSdkVersion": "26.0.0",
+        "targetSdkVersion": "26.0.0",
+        "runtimeOS": "HarmonyOS"
+      }
+    ],
+    "buildModeSet": [
+      { "name": "debug" },
+      { "name": "profile" },
+      { "name": "release" }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        { "name": "default", "applyToProducts": ["default"] }
+      ]
+    }
+  ]
+}

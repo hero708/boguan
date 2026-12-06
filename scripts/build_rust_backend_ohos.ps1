@@ -128,6 +128,10 @@ Set-Item -Path env:TMP -Value $TmpDir
 Set-Item -Path env:TEMP -Value $TmpDir
 Set-Item -Path env:TMPDIR -Value $TmpDir
 
+# Pin the cargo target dir to rust/target-ohos so the copy step below finds the
+# built .so regardless of the caller's environment (self-contained build).
+Set-Item -Path env:CARGO_TARGET_DIR -Value (Join-Path $AppDir 'rust\target-ohos')
+
 $ProfileArgs = @()
 if ($Profile -eq 'release') { $ProfileArgs = @('--release') }
 $ProfileDir = if ($Profile -eq 'release') { 'release' } else { 'debug' }

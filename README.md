@@ -84,7 +84,7 @@ $hdc = 'D:\ohsdk\default\openharmony\toolchains\hdc.exe'
 
 注意事项：
 
-- 首次构建时 hvigor 会走 **Auto-signing**，生成调试证书并回写 `ohos/build-profile.json5` —— 该文件是本机签名材料，**不要提交**；
+- 全新克隆后先复制模板：`Copy-Item ohos/build-profile.json5.template ohos/build-profile.json5`、`Copy-Item ohos/local.properties.template ohos/local.properties`（后者按本机 SDK 路径填写）。首次构建时 hvigor 会走 **Auto-signing**，生成调试证书并回写 `ohos/build-profile.json5` —— 该文件是本机签名材料，已被 `.gitignore` 排除，**不要提交**；
 - 只打包 `ohos/entry/libs/arm64-v8a/` 里的 `.so`；改了 Rust 代码必须重跑上面的 Rust 构建脚本，否则设备上仍是旧库；
 - **换了签名证书要先清数据再装**：`hdc shell bm uninstall -n com.shijinpu.fqapp`，否则启动页会报 `encrypted pool file authentication failed`；
 - 日志域 `0xF0A0`：`hdc shell "hilog -x | grep -E 'A0F0A0'"`。
@@ -110,7 +110,7 @@ Flutter (Dart)
 - **悬浮窗** 不提供：鸿蒙手机不开放全局悬浮窗权限，插件返回「不支持」，入口不出现。
 - **本地加密缓存回放** 未在真机验证；未下载的在线内容不受影响。
 - **系统朗读** 的语速、音量由离线引擎管理，应用侧只记录；鸿蒙没有朗读引擎设置页可跳转。
-- Dart 层仍有少量桌面平台分支（`lib/services/desktop_platform.dart` 等），鸿蒙构建不会注册这些插件，功能上无影响；仓库不再包含它们的宿主工程。
+- 桌面专属依赖（media_kit、window_manager、smtc_windows、flutter_tts、webview_windows、screen_retriever、file_selector）已从 `pubspec.yaml` 移除；`lib/services/desktop_platform.dart`、`linux_platform.dart`、`boss_key_service.dart` 仅保留平台判定与 no-op 桩，鸿蒙路径不触及任何桌面实现。
 
 ## 常见问题
 
